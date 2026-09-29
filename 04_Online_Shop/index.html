@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<!--
+  ╔══════════════════════════════════════════════════════╗
+  ║  ACTIVITY 04 — Online Shop                           ║
+  ║  Student Name: ______________________________        ║
+  ║  Section:      ______________________________        ║
+  ║  Date:         ______________________________        ║
+  ╚══════════════════════════════════════════════════════╝
+  LEARNING GOALS:
+  - Build a product card grid using CSS Grid
+  - Style badges (Sale, New, Out of Stock)
+  - Use :hover to reveal a button overlay
+  - Practice the CSS position property (relative, absolute)
+  - Create a simple top bar and footer layout
+-->
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TechMart — Online Shop</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ── TOP BAR ───────────────────────────────────────── -->
+  <div class="top-bar">
+    <span>Free shipping on orders over ₱999!</span>
+  </div>
+
+  <!-- ── HEADER ────────────────────────────────────────── -->
+  <header class="shop-header">
+    <div class="header-inner container">
+      <div class="brand">
+        <span class="brand-icon">🛒</span>
+        <span class="brand-name">TechMart</span>
+      </div>
+      <nav class="shop-nav">
+        <a href="#">All Products</a>
+        <a href="#">Gadgets</a>
+        <a href="#">Accessories</a>
+        <a href="#">Deals</a>
+      </nav>
+      <div class="header-icons">
+        <span class="icon-btn">🔍</span>
+        <span class="icon-btn">❤️</span>
+        <span class="icon-btn cart-btn">🛒 <span class="cart-count">3</span></span>
+      </div>
+    </div>
+  </header>
+
+  <!-- ── HERO BANNER ───────────────────────────────────── -->
+  <section class="hero-banner">
+    <div class="banner-content">
+      <p class="banner-tag">Flash Sale — Limited Time!</p>
+      <h1>Up to 50% OFF<br />on Top Gadgets</h1>
+      <a href="#products" class="btn-shop">Shop Now</a>
+    </div>
+  </section>
+
+  <!-- ── PRODUCTS SECTION ──────────────────────────────── -->
+  <section class="products-section" id="products">
+    <div class="container">
+      <h2 class="section-title">Featured Products</h2>
+      <div class="product-grid">
+
+        <!-- Product Card 1 -->
+        <div class="product-card">
+          <div class="badge badge-sale">SALE</div>
+          <img src="https://placehold.co/280x220/1e1e2e/61afef?text=Wireless+Earbuds" alt="Wireless Earbuds" />
+          <div class="product-info">
+            <h3 class="product-name">Wireless Earbuds Pro</h3>
+            <p class="product-category">Audio</p>
+            <div class="price-row">
+              <span class="price-original">₱ 1,299</span>
+              <span class="price-sale">₱ 799</span>
+            </div>
+            <button class="btn-add">Add to Cart</button>
+          </div>
+        </div>
+
+        <!-- Product Card 2 -->
+        <div class="product-card">
+          <div class="badge badge-new">NEW</div>
+          <img src="https://placehold.co/280x220/1e1e2e/98c379?text=Smart+Watch" alt="Smart Watch" />
+          <div class="product-info">
+            <h3 class="product-name">SmartWatch X1</h3>
+            <p class="product-category">Wearables</p>
+            <div class="price-row">
+              <span class="price-current">₱ 2,450</span>
+            </div>
+            <button class="btn-add">Add to Cart</button>
+          </div>
+        </div>
+
+        <!-- Product Card 3 -->
+        <div class="product-card out-of-stock">
+          <div class="badge badge-out">OUT OF STOCK</div>
+          <img src="https://placehold.co/280x220/2c2c3e/e06c75?text=Mechanical+Keyboard" alt="Mechanical Keyboard" />
+          <div class="product-info">
+            <h3 class="product-name">Mech Keyboard TKL</h3>
+            <p class="product-category">Peripherals</p>
+            <div class="price-row">
+              <span class="price-current">₱ 3,800</span>
+            </div>
+            <button class="btn-add" disabled>Sold Out</button>
+          </div>
+        </div>
+
+        <!-- Product Card 4 -->
+        <div class="product-card">
+          <img src="https://placehold.co/280x220/1e1e2e/e5c07b?text=USB-C+Hub" alt="USB-C Hub" />
+          <div class="product-info">
+            <h3 class="product-name">7-in-1 USB-C Hub</h3>
+            <p class="product-category">Accessories</p>
+            <div class="price-row">
+              <span class="price-current">₱ 950</span>
+            </div>
+            <button class="btn-add">Add to Cart</button>
+          </div>
+        </div>
+
+        <!-- Product Card 5 -->
+        <div class="product-card">
+          <div class="badge badge-sale">SALE</div>
+          <img src="https://placehold.co/280x220/1e1e2e/c678dd?text=Ring+Light" alt="Ring Light" />
+          <div class="product-info">
+            <h3 class="product-name">LED Ring Light 12"</h3>
+            <p class="product-category">Accessories</p>
+            <div class="price-row">
+              <span class="price-original">₱ 699</span>
+              <span class="price-sale">₱ 449</span>
+            </div>
+            <button class="btn-add">Add to Cart</button>
+          </div>
+        </div>
+
+        <!-- Product Card 6 -->
+        <div class="product-card">
+          <div class="badge badge-new">NEW</div>
+          <img src="https://placehold.co/280x220/1e1e2e/56b6c2?text=Portable+Charger" alt="Portable Charger" />
+          <div class="product-info">
+            <h3 class="product-name">PowerBank 20000mAh</h3>
+            <p class="product-category">Power</p>
+            <div class="price-row">
+              <span class="price-current">₱ 1,150</span>
+            </div>
+            <button class="btn-add">Add to Cart</button>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ── FOOTER ─────────────────────────────────────────── -->
+  <footer class="shop-footer">
+    <div class="container footer-inner">
+      <p class="footer-brand">🛒 TechMart</p>
+      <p class="footer-copy">&copy; 2026 TechMart. All rights reserved.</p>
+    </div>
+  </footer>
+
+</body>
+</html>

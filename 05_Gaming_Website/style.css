@@ -1,0 +1,352 @@
+/*
+  ╔══════════════════════════════════════════════════════╗
+  ║  ACTIVITY 05 — Gaming Website  |  style.css          ║
+  ╚══════════════════════════════════════════════════════╝
+
+  CSS CONCEPTS PRACTICED:
+  - Dark theme with neon accent colors
+  - text-shadow for glow/neon text effects
+  - box-shadow for neon card borders
+  - :hover with transform and glow on cards
+  - CSS Grid for game cards
+  - Styled HTML table for leaderboard
+  - text-transform: uppercase for gaming aesthetic
+*/
+
+/* ── CSS VARIABLES ─────────────────────────────────────── */
+:root {
+  --color-bg:       #0a0a14;   /* very dark navy — page bg      */
+  --color-surface:  #12122a;   /* dark blue — card/header bg    */
+  --color-border:   #1e1e4a;   /* subtle border                 */
+  --color-cyan:     #00e5ff;   /* neon cyan — primary accent    */
+  --color-purple:   #8a2be2;   /* purple — secondary accent     */
+  --color-green:    #39ff14;   /* neon green                    */
+  --color-text:     #e0e0f0;   /* light text                    */
+  --color-muted:    #7070a0;   /* dimmed text                   */
+  --shadow-neon:    0 0 10px rgba(0, 229, 255, 0.4);
+  --radius:         10px;
+}
+
+/* ── RESET ─────────────────────────────────────────────── */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+  font-family: 'Segoe UI', Arial, sans-serif;
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  line-height: 1.6;
+}
+img  { display: block; max-width: 100%; }
+a    { text-decoration: none; color: inherit; }
+.container { max-width: 1100px; margin: 0 auto; padding: 0 24px; }
+
+/* ── HEADER ────────────────────────────────────────────── */
+.game-header {
+  background-color: var(--color-surface);
+  border-bottom: 1px solid var(--color-border);
+  padding: 16px 0;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+/* Logo */
+.logo-text {
+  font-size: 1.4rem;
+  font-weight: 900;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: #ffffff;
+}
+
+.logo-accent {
+  color: var(--color-cyan);
+  /* neon glow on "PLAY" and similar accent text */
+  text-shadow: 0 0 8px var(--color-cyan);
+}
+
+.logo-icon { font-size: 1.5rem; margin-right: 6px; }
+
+/* Nav */
+.game-nav {
+  display: flex;
+  gap: 28px;
+}
+
+.game-nav a {
+  color: var(--color-muted);
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  transition: color 0.2s;
+}
+
+.game-nav a:hover { color: var(--color-cyan); }
+
+/* Play Free button */
+.btn-play-free {
+  background: linear-gradient(90deg, var(--color-cyan), var(--color-purple));
+  color: #0a0a14;
+  border: none;
+  padding: 9px 22px;
+  border-radius: var(--radius);
+  font-size: 0.85rem;
+  font-weight: 800;
+  letter-spacing: 1px;
+  cursor: pointer;
+  transition: opacity 0.2s;
+}
+
+.btn-play-free:hover { opacity: 0.85; }
+
+/* ── HERO ──────────────────────────────────────────────── */
+.hero {
+  background: linear-gradient(135deg, #0a0a14 0%, #0d0d2e 60%, #1a0033 100%);
+  padding: 100px 0 80px;
+  text-align: center;
+}
+
+.hero-label {
+  color: var(--color-cyan);
+  font-size: 0.85rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  margin-bottom: 16px;
+}
+
+.hero-title {
+  font-size: 3.5rem;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 4px;
+  color: #ffffff;
+  margin-bottom: 20px;
+  line-height: 1.1;
+}
+
+/* Neon glowing text effect using text-shadow */
+.glow-text {
+  color: var(--color-cyan);
+  text-shadow:
+    0 0 10px var(--color-cyan),
+    0 0 30px var(--color-cyan),
+    0 0 60px rgba(0, 229, 255, 0.4);
+}
+
+.hero-sub {
+  color: var(--color-muted);
+  font-size: 1.05rem;
+  max-width: 520px;
+  margin: 0 auto 36px;
+}
+
+.hero-btns {
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.btn-primary {
+  display: inline-block;
+  background-color: var(--color-cyan);
+  color: #0a0a14;
+  padding: 13px 36px;
+  border-radius: var(--radius);
+  font-weight: 800;
+  font-size: 0.95rem;
+  letter-spacing: 0.8px;
+  transition: box-shadow 0.2s;
+}
+
+.btn-primary:hover {
+  box-shadow: var(--shadow-neon);
+}
+
+.btn-outline {
+  display: inline-block;
+  border: 2px solid var(--color-cyan);
+  color: var(--color-cyan);
+  padding: 11px 34px;
+  border-radius: var(--radius);
+  font-weight: 700;
+  font-size: 0.95rem;
+  transition: background-color 0.2s;
+}
+
+.btn-outline:hover {
+  background-color: rgba(0,229,255,0.1);
+}
+
+/* ── GAMES SECTION ─────────────────────────────────────── */
+.games-section { padding: 60px 0; }
+
+.section-title {
+  font-size: 1.5rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  color: #ffffff;
+  margin-bottom: 36px;
+}
+
+/* ── GAME GRID ─────────────────────────────────────────── */
+.game-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+/* ── GAME CARD ─────────────────────────────────────────── */
+.game-card {
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  overflow: hidden;
+  transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
+}
+
+.game-card:hover {
+  transform: translateY(-5px);
+  border-color: var(--color-cyan);
+  box-shadow: var(--shadow-neon);
+}
+
+.game-card img {
+  width: 100%;
+  height: 160px;
+  object-fit: cover;
+}
+
+.game-card-body {
+  padding: 16px;
+}
+
+.game-card-body h3 {
+  font-size: 1rem;
+  font-weight: 700;
+  color: #ffffff;
+  margin: 8px 0 6px;
+}
+
+.game-card-body p {
+  font-size: 0.84rem;
+  color: var(--color-muted);
+  margin-bottom: 12px;
+}
+
+/* Genre badges */
+.genre-tag {
+  display: inline-block;
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  padding: 3px 10px;
+  border-radius: 20px;
+  background-color: rgba(0,229,255,0.15);
+  color: var(--color-cyan);
+  border: 1px solid rgba(0,229,255,0.3);
+}
+
+.genre-rpg {
+  background-color: rgba(138,43,226,0.15);
+  color: #c77dff;
+  border-color: rgba(138,43,226,0.3);
+}
+
+.genre-racing {
+  background-color: rgba(57,255,20,0.12);
+  color: var(--color-green);
+  border-color: rgba(57,255,20,0.3);
+}
+
+.genre-strategy {
+  background-color: rgba(255,215,0,0.12);
+  color: #ffd700;
+  border-color: rgba(255,215,0,0.3);
+}
+
+.game-meta {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.8rem;
+  color: var(--color-muted);
+}
+
+.rating { color: #ffd700; }
+
+/* ── LEADERBOARD ───────────────────────────────────────── */
+.leaderboard-section {
+  padding: 60px 0;
+  background-color: var(--color-surface);
+}
+
+.leaderboard-table {
+  width: 100%;
+  border-collapse: collapse;
+  background-color: var(--color-bg);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+
+.leaderboard-table th {
+  background-color: rgba(0,229,255,0.1);
+  color: var(--color-cyan);
+  padding: 14px 16px;
+  text-align: left;
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+}
+
+.leaderboard-table td {
+  padding: 13px 16px;
+  border-top: 1px solid var(--color-border);
+  color: var(--color-text);
+  font-size: 0.93rem;
+}
+
+.rank-gold td  { color: #ffd700; font-weight: 700; }
+.rank-silver td{ color: #c0c0c0; font-weight: 700; }
+.rank-bronze td{ color: #cd7f32; font-weight: 700; }
+
+/* ── FOOTER ────────────────────────────────────────────── */
+.game-footer {
+  background-color: var(--color-surface);
+  border-top: 1px solid var(--color-border);
+  text-align: center;
+  padding: 28px;
+  color: var(--color-muted);
+  font-size: 0.88rem;
+}
+
+.footer-logo {
+  font-size: 1.2rem;
+  font-weight: 900;
+  letter-spacing: 2px;
+  color: #ffffff;
+  margin-bottom: 6px;
+  text-transform: uppercase;
+}
+
+/* ── RESPONSIVE ────────────────────────────────────────── */
+@media (max-width: 768px) {
+  .game-grid   { grid-template-columns: repeat(2, 1fr); }
+  .game-nav    { display: none; }
+  .hero-title  { font-size: 2.4rem; }
+}
+
+@media (max-width: 480px) {
+  .game-grid  { grid-template-columns: 1fr; }
+  .hero-title { font-size: 1.8rem; letter-spacing: 2px; }
+  .hero-btns  { flex-direction: column; align-items: center; }
+}

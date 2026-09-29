@@ -1,0 +1,320 @@
+/*
+  ╔══════════════════════════════════════════════════════╗
+  ║  ACTIVITY 04 — Online Shop  |  style.css             ║
+  ╚══════════════════════════════════════════════════════╝
+
+  CSS CONCEPTS PRACTICED:
+  - CSS variables
+  - position: relative + position: absolute (badges)
+  - CSS Grid for product cards
+  - :hover and :disabled pseudo-classes
+  - Strikethrough text (text-decoration: line-through)
+  - opacity for "out of stock" effect
+  - transition and transform for interactions
+*/
+
+/* ── CSS VARIABLES ─────────────────────────────────────── */
+:root {
+  --color-primary:   #1e90ff;   /* bright blue — brand           */
+  --color-dark:      #1a1a2e;   /* dark navy — header            */
+  --color-bg:        #f0f4f8;   /* light grey — page background  */
+  --color-card:      #ffffff;
+  --color-text:      #2d3748;
+  --color-muted:     #718096;
+  --color-sale:      #e53e3e;   /* red — sale badge              */
+  --color-new:       #38a169;   /* green — new badge             */
+  --color-out:       #a0aec0;   /* grey — out-of-stock badge     */
+  --color-price:     #1a1a2e;
+  --shadow:          0 2px 12px rgba(0,0,0,0.09);
+  --radius:          10px;
+}
+
+/* ── RESET ─────────────────────────────────────────────── */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: 'Segoe UI', Arial, sans-serif; background-color: var(--color-bg); color: var(--color-text); }
+img  { display: block; max-width: 100%; }
+a    { text-decoration: none; color: inherit; }
+
+.container { max-width: 1100px; margin: 0 auto; padding: 0 24px; }
+
+/* ── TOP BAR ───────────────────────────────────────────── */
+.top-bar {
+  background-color: var(--color-primary);
+  color: #ffffff;
+  text-align: center;
+  padding: 8px;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+/* ── HEADER ────────────────────────────────────────────── */
+.shop-header {
+  background-color: var(--color-dark);
+  color: #ffffff;
+  padding: 14px 0;
+  box-shadow: var(--shadow);
+}
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.brand-icon { font-size: 1.5rem; }
+.brand-name { font-size: 1.35rem; font-weight: 700; color: var(--color-primary); }
+
+.shop-nav {
+  display: flex;
+  gap: 24px;
+}
+
+.shop-nav a {
+  color: #cbd5e0;
+  font-size: 0.93rem;
+  font-weight: 500;
+  transition: color 0.2s;
+}
+
+.shop-nav a:hover { color: var(--color-primary); }
+
+.header-icons {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+}
+
+.icon-btn {
+  cursor: pointer;
+  font-size: 1.1rem;
+  color: #cbd5e0;
+}
+
+.cart-btn {
+  background-color: var(--color-primary);
+  color: #ffffff;
+  padding: 6px 14px;
+  border-radius: 20px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  position: relative;    /* allows cart-count badge positioning */
+}
+
+.cart-count {
+  background-color: var(--color-sale);
+  color: #fff;
+  border-radius: 50%;
+  font-size: 0.72rem;
+  padding: 1px 5px;
+  margin-left: 4px;
+}
+
+/* ── HERO BANNER ───────────────────────────────────────── */
+.hero-banner {
+  background: linear-gradient(120deg, var(--color-dark) 0%, #16213e 100%);
+  color: #ffffff;
+  padding: 70px 24px;
+  text-align: center;
+}
+
+.banner-tag {
+  color: var(--color-primary);
+  font-size: 0.9rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  margin-bottom: 14px;
+}
+
+.hero-banner h1 {
+  font-size: 2.6rem;
+  font-weight: 800;
+  line-height: 1.2;
+  margin-bottom: 28px;
+}
+
+.btn-shop {
+  display: inline-block;
+  background-color: var(--color-primary);
+  color: #ffffff;
+  padding: 14px 40px;
+  border-radius: var(--radius);
+  font-weight: 700;
+  font-size: 1rem;
+  transition: opacity 0.2s;
+}
+
+.btn-shop:hover { opacity: 0.85; }
+
+/* ── PRODUCTS SECTION ──────────────────────────────────── */
+.products-section { padding: 56px 0; }
+
+.section-title {
+  font-size: 1.7rem;
+  font-weight: 700;
+  color: var(--color-dark);
+  margin-bottom: 36px;
+}
+
+/* ── PRODUCT GRID ──────────────────────────────────────── */
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+/* ── PRODUCT CARD ──────────────────────────────────────── */
+.product-card {
+  background-color: var(--color-card);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+  position: relative;    /* lets absolutely-positioned badge sit on top */
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.product-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 26px rgba(0,0,0,0.12);
+}
+
+/* Dim "out of stock" cards */
+.product-card.out-of-stock {
+  opacity: 0.65;
+}
+
+.product-card img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+}
+
+.product-info {
+  padding: 18px 16px 20px;
+}
+
+.product-name {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--color-text);
+  margin-bottom: 4px;
+}
+
+.product-category {
+  font-size: 0.78rem;
+  color: var(--color-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  margin-bottom: 12px;
+}
+
+/* ── PRICE ROW ─────────────────────────────────────────── */
+.price-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.price-current {
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--color-price);
+}
+
+.price-original {
+  font-size: 0.9rem;
+  color: var(--color-muted);
+  text-decoration: line-through;   /* strike through old price */
+}
+
+.price-sale {
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--color-sale);
+}
+
+/* ── ADD TO CART BUTTON ────────────────────────────────── */
+.btn-add {
+  width: 100%;
+  background-color: var(--color-dark);
+  color: #ffffff;
+  border: none;
+  padding: 10px 0;
+  border-radius: var(--radius);
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.btn-add:hover:not(:disabled) {
+  background-color: var(--color-primary);
+}
+
+.btn-add:disabled {
+  background-color: var(--color-out);
+  cursor: not-allowed;
+}
+
+/* ── BADGES (absolute position on top of card) ─────────── */
+.badge {
+  position: absolute;    /* position relative to .product-card */
+  top: 12px;
+  left: 12px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 20px;
+  letter-spacing: 0.5px;
+  color: #ffffff;
+  text-transform: uppercase;
+}
+
+.badge-sale { background-color: var(--color-sale); }
+.badge-new  { background-color: var(--color-new);  }
+.badge-out  { background-color: var(--color-out);  }
+
+/* ── FOOTER ────────────────────────────────────────────── */
+.shop-footer {
+  background-color: var(--color-dark);
+  color: #718096;
+  padding: 24px 0;
+  margin-top: 20px;
+}
+
+.footer-inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.footer-brand {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--color-primary);
+}
+
+.footer-copy { font-size: 0.85rem; }
+
+/* ── RESPONSIVE — TABLET ───────────────────────────────── */
+@media (max-width: 768px) {
+  .product-grid    { grid-template-columns: repeat(2, 1fr); }
+  .shop-nav        { display: none; }   /* hide nav on small screens */
+  .hero-banner h1  { font-size: 2rem; }
+}
+
+/* ── RESPONSIVE — MOBILE ───────────────────────────────── */
+@media (max-width: 480px) {
+  .product-grid { grid-template-columns: 1fr; }
+  .hero-banner h1 { font-size: 1.6rem; }
+}

@@ -1,0 +1,236 @@
+/*
+  ╔══════════════════════════════════════════════════════╗
+  ║  ACTIVITY 03 — Restaurant Menu  |  style.css         ║
+  ╚══════════════════════════════════════════════════════╝
+
+  CSS CONCEPTS PRACTICED:
+  - CSS variables for a warm color theme
+  - CSS Grid for menu item layouts
+  - object-fit: cover for consistent image sizing
+  - Flexbox for price row and nav
+  - Hover effects on menu cards
+  - Alternating section backgrounds
+*/
+
+/* ── CSS VARIABLES ─────────────────────────────────────── */
+:root {
+  --color-primary:   #c0392b;   /* deep red — brand color       */
+  --color-warm:      #f4a261;   /* warm orange — accents        */
+  --color-bg:        #fffaf5;   /* warm white — page background */
+  --color-alt-bg:    #fff1e6;   /* light peach — alternate rows */
+  --color-card:      #ffffff;
+  --color-text:      #2d2d2d;
+  --color-muted:     #6b6b6b;
+  --color-price:     #c0392b;   /* red — price text             */
+  --font-main:       Georgia, 'Times New Roman', serif;
+  --font-ui:         'Segoe UI', Arial, sans-serif;
+  --radius:          12px;
+  --shadow:          0 3px 14px rgba(0,0,0,0.08);
+}
+
+/* ── RESET ─────────────────────────────────────────────── */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: var(--font-ui);
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  line-height: 1.6;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+/* ── CONTAINER ─────────────────────────────────────────── */
+.container {
+  max-width: 1050px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+/* ── RESTAURANT HEADER ─────────────────────────────────── */
+.restaurant-header {
+  background-color: var(--color-primary);
+  color: #ffffff;
+  text-align: center;
+  padding: 48px 24px 24px;
+}
+
+.restaurant-name {
+  font-family: var(--font-main);
+  font-size: 2.8rem;
+  margin-bottom: 8px;
+}
+
+.restaurant-tagline {
+  color: #f9c0b8;
+  font-size: 1rem;
+  margin-bottom: 24px;
+  font-style: italic;
+}
+
+/* Header navigation links */
+.menu-nav {
+  display: flex;
+  justify-content: center;
+  gap: 32px;
+  border-top: 1px solid rgba(255,255,255,0.25);
+  padding-top: 16px;
+}
+
+.menu-nav a {
+  color: #ffffff;
+  font-weight: 600;
+  font-size: 0.95rem;
+  padding: 6px 0;
+  border-bottom: 2px solid transparent;
+  transition: border-color 0.2s;
+}
+
+.menu-nav a:hover {
+  border-bottom-color: var(--color-warm);
+}
+
+/* ── MENU SECTION ──────────────────────────────────────── */
+.menu-section {
+  background-color: var(--color-bg);
+  padding: 56px 0;
+}
+
+.menu-section.alt-bg {
+  background-color: var(--color-alt-bg);   /* alternating row */
+}
+
+/* Decorative section heading with a line */
+.section-heading {
+  font-family: var(--font-main);
+  font-size: 1.7rem;
+  color: var(--color-primary);
+  margin-bottom: 36px;
+  padding-bottom: 12px;
+  border-bottom: 2px solid var(--color-warm);
+  display: inline-block;
+}
+
+/* ── MENU GRID (3 columns) ─────────────────────────────── */
+.menu-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+/* ── MENU ITEM CARD ────────────────────────────────────── */
+.menu-item {
+  background-color: var(--color-card);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.menu-item:hover {
+  transform: translateY(-4px);           /* lift card on hover */
+  box-shadow: 0 8px 24px rgba(0,0,0,0.13);
+}
+
+.menu-item img {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;    /* fill area without stretching */
+}
+
+.item-info {
+  padding: 16px 18px 20px;
+}
+
+.item-info h3 {
+  font-family: var(--font-main);
+  font-size: 1.1rem;
+  color: var(--color-text);
+  margin-bottom: 6px;
+}
+
+.item-info p {
+  font-size: 0.88rem;
+  color: var(--color-muted);
+  margin-bottom: 12px;
+  line-height: 1.5;
+}
+
+.price {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--color-price);
+}
+
+/* ── DRINKS LIST ───────────────────────────────────────── */
+.drinks-list {
+  list-style: none;
+  max-width: 500px;
+}
+
+.drinks-list li {
+  display: flex;
+  justify-content: space-between;   /* name left, price right */
+  align-items: center;
+  padding: 14px 0;
+  border-bottom: 1px dashed #d4b8a0;
+  font-size: 1rem;
+}
+
+.drink-name {
+  color: var(--color-text);
+  font-weight: 500;
+}
+
+/* ── FOOTER ────────────────────────────────────────────── */
+.restaurant-footer {
+  background-color: var(--color-primary);
+  color: #f9c0b8;
+  text-align: center;
+  padding: 28px 24px;
+  font-size: 0.9rem;
+  line-height: 2;
+}
+
+/* ── RESPONSIVE — TABLET (≤ 768px) ────────────────────── */
+@media (max-width: 768px) {
+  .menu-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .restaurant-name {
+    font-size: 2rem;
+  }
+
+  .menu-nav {
+    gap: 18px;
+  }
+}
+
+/* ── RESPONSIVE — MOBILE (≤ 480px) ────────────────────── */
+@media (max-width: 480px) {
+  .menu-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .menu-nav {
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .section-heading {
+    font-size: 1.4rem;
+  }
+}

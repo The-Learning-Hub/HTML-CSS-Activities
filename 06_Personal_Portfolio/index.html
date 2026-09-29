@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<!--
+  ╔══════════════════════════════════════════════════════╗
+  ║  ACTIVITY 06 — Personal Portfolio                    ║
+  ║  Student Name: ______________________________        ║
+  ║  Section:      ______________________________        ║
+  ║  Date:         ______________________________        ║
+  ╚══════════════════════════════════════════════════════╝
+  LEARNING GOALS:
+  - Build a multi-section single-page portfolio layout
+  - Use CSS Grid for projects gallery
+  - Create a skills progress bar using width %
+  - Apply section transitions and smooth scroll feel
+  - Practice combining multiple CSS techniques in one page
+-->
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portfolio — Maria Santos</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ── NAVIGATION ────────────────────────────────────── -->
+  <nav class="portfolio-nav">
+    <span class="nav-logo">Maria.dev</span>
+    <div class="nav-links">
+      <a href="#about">About</a>
+      <a href="#skills">Skills</a>
+      <a href="#projects">Projects</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </nav>
+
+  <!-- ── HERO / INTRO ──────────────────────────────────── -->
+  <section class="hero-section" id="home">
+    <div class="hero-content container">
+      <div class="hero-text">
+        <p class="greeting">👋 Hello, I am</p>
+        <h1 class="hero-name">Maria Santos</h1>
+        <h2 class="hero-role">Student Developer &amp; Web Designer</h2>
+        <p class="hero-desc">
+          A Grade 11 STEM student passionate about building websites,
+          learning to code, and creating beautiful digital experiences.
+        </p>
+        <div class="hero-btns">
+          <a href="#projects" class="btn-primary">View My Work</a>
+          <a href="#contact" class="btn-outline">Hire Me</a>
+        </div>
+      </div>
+      <div class="hero-image">
+        <img
+          src="https://placehold.co/320x320/5e35b1/ffffff?text=PHOTO"
+          alt="Maria Santos"
+          class="profile-photo"
+        />
+      </div>
+    </div>
+  </section>
+
+  <!-- ── ABOUT ─────────────────────────────────────────── -->
+  <section class="about-section" id="about">
+    <div class="container">
+      <h2 class="section-title">About Me</h2>
+      <p class="about-text">
+        I am a 17-year-old student developer from Manila, Philippines. I started learning HTML and CSS in Grade 9,
+        and I have been building websites ever since. I love clean design, dark themes, and making things that are
+        both functional and beautiful. When I'm not coding, I enjoy sketching and reading science fiction novels.
+      </p>
+      <div class="stats-row">
+        <div class="stat-box">
+          <span class="stat-num">12</span>
+          <span class="stat-label">Projects Done</span>
+        </div>
+        <div class="stat-box">
+          <span class="stat-num">3</span>
+          <span class="stat-label">Years Learning</span>
+        </div>
+        <div class="stat-box">
+          <span class="stat-num">5</span>
+          <span class="stat-label">Awards Won</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── SKILLS ─────────────────────────────────────────── -->
+  <section class="skills-section" id="skills">
+    <div class="container">
+      <h2 class="section-title">My Skills</h2>
+      <div class="skills-grid">
+
+        <div class="skill-item">
+          <div class="skill-header">
+            <span class="skill-name">HTML5</span>
+            <span class="skill-pct">90%</span>
+          </div>
+          <!-- Bar width comes from a helper class such as w-90 (defined in style.css) -->
+          <div class="progress-bar"><div class="progress-fill w-90"></div></div>
+        </div>
+
+        <div class="skill-item">
+          <div class="skill-header">
+            <span class="skill-name">CSS3</span>
+            <span class="skill-pct">85%</span>
+          </div>
+          <div class="progress-bar"><div class="progress-fill w-85"></div></div>
+        </div>
+
+        <div class="skill-item">
+          <div class="skill-header">
+            <span class="skill-name">JavaScript</span>
+            <span class="skill-pct">60%</span>
+          </div>
+          <div class="progress-bar"><div class="progress-fill w-60"></div></div>
+        </div>
+
+        <div class="skill-item">
+          <div class="skill-header">
+            <span class="skill-name">UI Design (Figma)</span>
+            <span class="skill-pct">75%</span>
+          </div>
+          <div class="progress-bar"><div class="progress-fill w-75"></div></div>
+        </div>
+
+        <div class="skill-item">
+          <div class="skill-header">
+            <span class="skill-name">Git / GitHub</span>
+            <span class="skill-pct">55%</span>
+          </div>
+          <div class="progress-bar"><div class="progress-fill w-55"></div></div>
+        </div>
+
+        <div class="skill-item">
+          <div class="skill-header">
+            <span class="skill-name">Python</span>
+            <span class="skill-pct">40%</span>
+          </div>
+          <div class="progress-bar"><div class="progress-fill w-40"></div></div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ── PROJECTS ───────────────────────────────────────── -->
+  <section class="projects-section" id="projects">
+    <div class="container">
+      <h2 class="section-title">My Projects</h2>
+      <div class="projects-grid">
+
+        <div class="project-card">
+          <img src="https://placehold.co/380x220/1a0533/c77dff?text=School+Website" alt="School Website Project" />
+          <div class="project-body">
+            <div class="project-tags">
+              <span class="ptag">HTML</span>
+              <span class="ptag">CSS</span>
+            </div>
+            <h3>School Website</h3>
+            <p>A complete school website with home, about, and contact pages.</p>
+            <a href="#" class="project-link">View Project →</a>
+          </div>
+        </div>
+
+        <div class="project-card">
+          <img src="https://placehold.co/380x220/0a1628/5e35b1?text=Restaurant+Menu" alt="Restaurant Menu Project" />
+          <div class="project-body">
+            <div class="project-tags">
+              <span class="ptag">HTML</span>
+              <span class="ptag">CSS</span>
+            </div>
+            <h3>Restaurant Menu</h3>
+            <p>A Filipino restaurant menu with categories and price list.</p>
+            <a href="#" class="project-link">View Project →</a>
+          </div>
+        </div>
+
+        <div class="project-card">
+          <img src="https://placehold.co/380x220/0d0d1a/00e5ff?text=Portfolio+Site" alt="Portfolio Project" />
+          <div class="project-body">
+            <div class="project-tags">
+              <span class="ptag">HTML</span>
+              <span class="ptag">CSS</span>
+            </div>
+            <h3>Personal Portfolio</h3>
+            <p>This portfolio website showcasing my skills and projects.</p>
+            <a href="#" class="project-link">View Project →</a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ── CONTACT ────────────────────────────────────────── -->
+  <section class="contact-section" id="contact">
+    <div class="container">
+      <h2 class="section-title light-title">Get In Touch</h2>
+      <p class="contact-desc">
+        Have a project in mind? Want to collaborate? Feel free to reach out!
+      </p>
+      <div class="contact-links">
+        <a href="mailto:maria@example.com" class="contact-link">📧 maria@example.com</a>
+        <a href="#" class="contact-link">💼 linkedin.com/in/mariasantos</a>
+        <a href="#" class="contact-link">🐙 github.com/mariasantos</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── FOOTER ─────────────────────────────────────────── -->
+  <footer class="portfolio-footer">
+    <p>Designed &amp; Built by Maria Santos &nbsp;|&nbsp; &copy; 2026</p>
+  </footer>
+
+</body>
+</html>

@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<!--
+  ╔══════════════════════════════════════════════════════╗
+  ║  ACTIVITY 08 — News Blog                             ║
+  ║  Student Name: ______________________________        ║
+  ║  Section:      ______________________________        ║
+  ║  Date:         ______________________________        ║
+  ╚══════════════════════════════════════════════════════╝
+  LEARNING GOALS:
+  - Build a two-column layout (main content + sidebar)
+  - Use CSS Grid with different column widths
+  - Style article typography (headlines, bylines, excerpts)
+  - Use semantic HTML5: article, aside, time, figure
+  - Create category tags and a "trending" list
+-->
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Daily Pulse — News &amp; Blog</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ── MASTHEAD ──────────────────────────────────────── -->
+  <header class="masthead">
+    <div class="masthead-top container">
+      <time class="today-date" datetime="2026-09-29">Tuesday, September 29, 2026</time>
+      <span class="edition">Philippine Edition</span>
+    </div>
+    <div class="masthead-brand container">
+      <h1 class="site-title">The Daily Pulse</h1>
+      <p class="site-tagline">Your source for news that matters</p>
+    </div>
+    <nav class="news-nav">
+      <div class="container nav-inner">
+        <a href="#">Home</a>
+        <a href="#">Nation</a>
+        <a href="#">World</a>
+        <a href="#">Technology</a>
+        <a href="#">Sports</a>
+        <a href="#">Entertainment</a>
+        <a href="#">Opinion</a>
+      </div>
+    </nav>
+  </header>
+
+  <!-- ── MAIN LAYOUT ───────────────────────────────────── -->
+  <div class="page-layout container">
+
+    <!-- Left: main articles -->
+    <main class="main-column">
+
+      <!-- Featured article -->
+      <article class="featured-article">
+        <figure>
+          <img src="https://placehold.co/760x380/1a1a2e/e94560?text=Top+Story" alt="Top Story" />
+        </figure>
+        <div class="featured-body">
+          <span class="category-tag cat-nation">Nation</span>
+          <h2 class="featured-title">Students Across the Country Win National Robotics Championship</h2>
+          <p class="byline">By <strong>Ana Reyes</strong> &nbsp;|&nbsp; <time datetime="2026-09-29">Sept 29, 2026</time></p>
+          <p class="featured-excerpt">
+            A team of Grade 10 students from Manila took home the gold at this year's National Robotics
+            Championship, beating over 200 teams nationwide with their innovative rescue robot design.
+          </p>
+          <a href="#" class="read-more">Read Full Story →</a>
+        </div>
+      </article>
+
+      <h2 class="section-heading">Latest Stories</h2>
+
+      <!-- Article list -->
+      <div class="article-list">
+
+        <article class="article-card">
+          <img src="https://placehold.co/220x140/16213e/00b4d8?text=Tech" alt="Technology news" />
+          <div class="article-body">
+            <span class="category-tag cat-tech">Technology</span>
+            <h3>New AI Tools Are Changing How Students Learn</h3>
+            <p class="byline">By Jose Cruz &nbsp;|&nbsp; Sept 28, 2026</p>
+            <p>Teachers and students are exploring how artificial intelligence can support learning inside and outside the classroom.</p>
+          </div>
+        </article>
+
+        <article class="article-card">
+          <img src="https://placehold.co/220x140/1a1a2e/f8961e?text=Sports" alt="Sports news" />
+          <div class="article-body">
+            <span class="category-tag cat-sports">Sports</span>
+            <h3>Gilas Pilipinas Advances to Asian Games Semifinals</h3>
+            <p class="byline">By Mark Tan &nbsp;|&nbsp; Sept 27, 2026</p>
+            <p>The national basketball team delivered a stunning comeback win to secure a spot in the final four.</p>
+          </div>
+        </article>
+
+        <article class="article-card">
+          <img src="https://placehold.co/220x140/0d1b2a/90e0ef?text=World" alt="World news" />
+          <div class="article-body">
+            <span class="category-tag cat-world">World</span>
+            <h3>Global Leaders Meet to Discuss Climate Action Plan</h3>
+            <p class="byline">By Lisa Gomez &nbsp;|&nbsp; Sept 27, 2026</p>
+            <p>Representatives from over 100 countries gathered to agree on new targets for reducing carbon emissions.</p>
+          </div>
+        </article>
+
+        <article class="article-card">
+          <img src="https://placehold.co/220x140/1a1a2e/e94560?text=Entertainment" alt="Entertainment news" />
+          <div class="article-body">
+            <span class="category-tag cat-ent">Entertainment</span>
+            <h3>Filipino Film Wins Top Prize at International Festival</h3>
+            <p class="byline">By Carla Diaz &nbsp;|&nbsp; Sept 26, 2026</p>
+            <p>A locally produced drama earned the Best Picture award, marking a proud moment for Philippine cinema.</p>
+          </div>
+        </article>
+
+      </div>
+    </main>
+
+    <!-- Right: sidebar -->
+    <aside class="sidebar">
+
+      <div class="sidebar-box">
+        <h3 class="sidebar-title">🔥 Trending Now</h3>
+        <ol class="trending-list">
+          <li><a href="#">Typhoon warning issued for northern Luzon</a></li>
+          <li><a href="#">Top 10 study tips for exam season</a></li>
+          <li><a href="#">New smartphone releases this October</a></li>
+          <li><a href="#">Local scientist wins international award</a></li>
+          <li><a href="#">Best budget laptops for students in 2026</a></li>
+        </ol>
+      </div>
+
+      <div class="sidebar-box">
+        <h3 class="sidebar-title">📂 Categories</h3>
+        <ul class="category-list">
+          <li><a href="#">Nation <span class="count">42</span></a></li>
+          <li><a href="#">World <span class="count">38</span></a></li>
+          <li><a href="#">Technology <span class="count">27</span></a></li>
+          <li><a href="#">Sports <span class="count">31</span></a></li>
+          <li><a href="#">Entertainment <span class="count">19</span></a></li>
+        </ul>
+      </div>
+
+      <div class="sidebar-box newsletter-box">
+        <h3 class="sidebar-title">📬 Newsletter</h3>
+        <p>Get the top stories delivered to your inbox every morning.</p>
+        <input type="email" class="newsletter-input" placeholder="Your email address" />
+        <button class="btn-subscribe">Subscribe</button>
+      </div>
+
+    </aside>
+  </div>
+
+  <!-- ── FOOTER ─────────────────────────────────────────── -->
+  <footer class="news-footer">
+    <p class="footer-title">The Daily Pulse</p>
+    <p>&copy; 2026 The Daily Pulse. All rights reserved.</p>
+  </footer>
+
+</body>
+</html>

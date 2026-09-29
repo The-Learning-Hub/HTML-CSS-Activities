@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<!--
+  ╔══════════════════════════════════════════════════════╗
+  ║  ACTIVITY 07 — Hotel Resort Website                  ║
+  ║  Student Name: ______________________________        ║
+  ║  Section:      ______________________________        ║
+  ║  Date:         ______________________________        ║
+  ╚══════════════════════════════════════════════════════╝
+  LEARNING GOALS:
+  - Use elegant typography and gold color accents
+  - Build a room card gallery with CSS Grid
+  - Create an amenities list with icon-style markers
+  - Practice semantic HTML5 (article, aside, figure)
+  - Use background-image and overlay techniques
+-->
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Azure Palms Resort &amp; Spa</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ── HEADER ────────────────────────────────────────── -->
+  <header class="resort-header">
+    <div class="header-top container">
+      <p class="header-tagline">📍 Boracay Island, Aklan, Philippines</p>
+      <p class="header-contact">📞 (036) 288-1234</p>
+    </div>
+    <div class="header-main container">
+      <div class="brand">
+        <span class="brand-symbol">✦</span>
+        <div>
+          <h1 class="brand-name">Azure Palms</h1>
+          <p class="brand-sub">Resort &amp; Spa</p>
+        </div>
+      </div>
+      <nav class="resort-nav">
+        <a href="#rooms">Rooms</a>
+        <a href="#amenities">Amenities</a>
+        <a href="#dining">Dining</a>
+        <a href="#book">Book Now</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ── HERO ──────────────────────────────────────────── -->
+  <section class="hero-section">
+    <div class="hero-overlay">
+      <p class="hero-label">★ Luxury 5-Star Resort ★</p>
+      <h2 class="hero-title">Your Perfect Escape<br />Awaits You</h2>
+      <p class="hero-sub">World-class comfort surrounded by pristine beaches and tropical lush gardens.</p>
+      <a href="#book" class="btn-book">Book Your Stay</a>
+    </div>
+  </section>
+
+  <!-- ── ROOMS SECTION ─────────────────────────────────── -->
+  <section class="rooms-section" id="rooms">
+    <div class="container">
+      <p class="section-label">ACCOMMODATIONS</p>
+      <h2 class="section-title">Our Rooms &amp; Suites</h2>
+      <div class="rooms-grid">
+
+        <article class="room-card">
+          <figure class="room-img-wrap">
+            <img src="https://placehold.co/400x260/1a4e3d/c8a84b?text=Deluxe+Room" alt="Deluxe Room" />
+          </figure>
+          <div class="room-body">
+            <h3 class="room-name">Deluxe Room</h3>
+            <p class="room-desc">Spacious 35 sqm room with garden view, king bed, and private balcony.</p>
+            <ul class="room-features">
+              <li>✔ King Bed</li>
+              <li>✔ Garden View</li>
+              <li>✔ Free Wi-Fi</li>
+              <li>✔ Air Conditioning</li>
+            </ul>
+            <div class="room-footer">
+              <span class="room-price">₱ 8,500 / night</span>
+              <a href="#book" class="btn-reserve">Reserve</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="room-card featured-room">
+          <div class="featured-tag">⭐ MOST POPULAR</div>
+          <figure class="room-img-wrap">
+            <img src="https://placehold.co/400x260/0a2d46/c8a84b?text=Ocean+Suite" alt="Ocean Suite" />
+          </figure>
+          <div class="room-body">
+            <h3 class="room-name">Ocean Suite</h3>
+            <p class="room-desc">Luxurious 60 sqm suite with panoramic ocean views and private jacuzzi.</p>
+            <ul class="room-features">
+              <li>✔ Ocean View</li>
+              <li>✔ Private Jacuzzi</li>
+              <li>✔ Butler Service</li>
+              <li>✔ Breakfast Included</li>
+            </ul>
+            <div class="room-footer">
+              <span class="room-price">₱ 18,000 / night</span>
+              <a href="#book" class="btn-reserve">Reserve</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="room-card">
+          <figure class="room-img-wrap">
+            <img src="https://placehold.co/400x260/3d1a00/c8a84b?text=Villa" alt="Private Villa" />
+          </figure>
+          <div class="room-body">
+            <h3 class="room-name">Private Villa</h3>
+            <p class="room-desc">Exclusive 120 sqm beachfront villa with personal pool and chef service.</p>
+            <ul class="room-features">
+              <li>✔ Private Pool</li>
+              <li>✔ Beachfront</li>
+              <li>✔ Personal Chef</li>
+              <li>✔ Airport Transfer</li>
+            </ul>
+            <div class="room-footer">
+              <span class="room-price">₱ 45,000 / night</span>
+              <a href="#book" class="btn-reserve">Reserve</a>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ── AMENITIES ──────────────────────────────────────── -->
+  <section class="amenities-section" id="amenities">
+    <div class="container">
+      <p class="section-label">WHAT WE OFFER</p>
+      <h2 class="section-title">World-Class Amenities</h2>
+      <div class="amenities-grid">
+        <div class="amenity-item">🏊 Infinity Pool</div>
+        <div class="amenity-item">🧖 Full Spa &amp; Wellness</div>
+        <div class="amenity-item">🍽️ Fine Dining Restaurant</div>
+        <div class="amenity-item">🏋️ Fitness Center</div>
+        <div class="amenity-item">🏄 Water Sports</div>
+        <div class="amenity-item">🎾 Tennis Court</div>
+        <div class="amenity-item">🚗 Airport Transfer</div>
+        <div class="amenity-item">🌅 Private Beach</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── DINING ─────────────────────────────────────────── -->
+  <section class="dining-section" id="dining">
+    <div class="container">
+      <p class="section-label">EAT &amp; DRINK</p>
+      <h2 class="section-title">Fine Dining at Azure Palms</h2>
+      <div class="dining-grid">
+        <div class="dining-card">
+          <img src="https://placehold.co/380x200/2c1810/c8a84b?text=The+Pearl+Restaurant" alt="The Pearl Restaurant" />
+          <div class="dining-body">
+            <h3>The Pearl Restaurant</h3>
+            <p>International and Filipino cuisine with panoramic ocean views. Open 7am–10pm.</p>
+          </div>
+        </div>
+        <div class="dining-card">
+          <img src="https://placehold.co/380x200/0a2d46/c8a84b?text=Azure+Beach+Bar" alt="Azure Beach Bar" />
+          <div class="dining-body">
+            <h3>Azure Beach Bar</h3>
+            <p>Tropical cocktails, fresh juices, and light snacks right on the beach. Open 9am–midnight.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── BOOKING FORM ───────────────────────────────────── -->
+  <section class="book-section" id="book">
+    <div class="container">
+      <p class="section-label light-label">RESERVATIONS</p>
+      <h2 class="section-title light-title">Book Your Stay</h2>
+      <form class="booking-form">
+        <div class="form-row">
+          <label for="check-in">Check-In Date</label>
+          <input type="date" id="check-in" />
+        </div>
+        <div class="form-row">
+          <label for="check-out">Check-Out Date</label>
+          <input type="date" id="check-out" />
+        </div>
+        <div class="form-row">
+          <label for="guests">Number of Guests</label>
+          <select id="guests">
+            <option>1 Guest</option>
+            <option>2 Guests</option>
+            <option>3 Guests</option>
+            <option>4 Guests</option>
+          </select>
+        </div>
+        <div class="form-row">
+          <label for="room-type">Room Type</label>
+          <select id="room-type">
+            <option>Deluxe Room</option>
+            <option>Ocean Suite</option>
+            <option>Private Villa</option>
+          </select>
+        </div>
+        <button type="submit" class="btn-submit">Check Availability</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- ── FOOTER ─────────────────────────────────────────── -->
+  <footer class="resort-footer">
+    <div class="container footer-inner">
+      <div>
+        <p class="footer-brand">✦ Azure Palms Resort &amp; Spa</p>
+        <p>Boracay Island, Aklan, Philippines 5608</p>
+      </div>
+      <div>
+        <p>📞 (036) 288-1234</p>
+        <p>✉️ reservations@azurepalms.ph</p>
+      </div>
+      <p class="footer-copy">&copy; 2026 Azure Palms. All rights reserved.</p>
+    </div>
+  </footer>
+
+</body>
+</html>

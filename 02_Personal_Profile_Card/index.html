@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<!--
+  ╔══════════════════════════════════════════════════════╗
+  ║  ACTIVITY 02 — Personal Profile Card                 ║
+  ║  Student Name: ______________________________        ║
+  ║  Section:      ______________________________        ║
+  ║  Date:         ______________________________        ║
+  ╚══════════════════════════════════════════════════════╝
+  LEARNING GOALS:
+  - Center content using Flexbox
+  - Style a card component with border-radius and box-shadow
+  - Use CSS pseudo-classes (:hover)
+  - Work with circular images using border-radius: 50%
+  - Practice padding and spacing
+-->
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Profile Card</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- The entire page centers one profile card -->
+  <main class="page-center">
+
+    <div class="profile-card">
+
+      <!-- Profile photo — circular image at top of card -->
+      <div class="avatar-wrapper">
+        <img
+          src="https://placehold.co/130x130/4a90d9/ffffff?text=ME"
+          alt="Profile Photo"
+          class="avatar"
+        />
+      </div>
+
+      <!-- Name and role / grade -->
+      <h1 class="profile-name">Juan dela Cruz</h1>
+      <p class="profile-role">Grade 10 — STEM Strand</p>
+
+      <!-- Short biography paragraph -->
+      <p class="profile-bio">
+        Hi! I am a Grade 10 student who loves technology, robotics, and
+        playing basketball. I want to become a software engineer someday.
+      </p>
+
+      <!-- Skill tags / interests -->
+      <div class="tags">
+        <span class="tag">HTML</span>
+        <span class="tag">CSS</span>
+        <span class="tag">Robotics</span>
+        <span class="tag">Basketball</span>
+        <span class="tag">Reading</span>
+      </div>
+
+      <!-- Social / contact links -->
+      <div class="social-links">
+        <a href="#" class="social-btn">📧 Email Me</a>
+        <a href="#" class="social-btn">🌐 My Portfolio</a>
+      </div>
+
+    </div><!-- /.profile-card -->
+
+  </main>
+
+</body>
+</html>

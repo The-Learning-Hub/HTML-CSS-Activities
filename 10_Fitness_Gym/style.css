@@ -1,0 +1,369 @@
+/*
+  ╔══════════════════════════════════════════════════════╗
+  ║  ACTIVITY 10 — Fitness Gym  |  style.css             ║
+  ╚══════════════════════════════════════════════════════╝
+
+  CSS CONCEPTS PRACTICED (FINAL ACTIVITY — combines everything!):
+  - Bold dark theme with orange accents
+  - CSS Grid for programs, trainers, and pricing
+  - Styled HTML table with alternating row colors (:nth-child)
+  - Highlighted pricing card using transform: scale()
+  - Circular trainer photos
+  - Responsive layout with multiple breakpoints
+*/
+
+/* ── CSS VARIABLES ─────────────────────────────────────── */
+:root {
+  --color-accent:   #ff4500;   /* orange-red — energy!          */
+  --color-accent2:  #ffa500;   /* amber — secondary accent      */
+  --color-bg:       #0f0f0f;   /* near-black page background    */
+  --color-surface:  #1a1a1a;   /* dark card background          */
+  --color-surface2: #232323;
+  --color-text:     #f0f0f0;
+  --color-muted:    #999999;
+  --color-border:   #2e2e2e;
+  --radius:         8px;
+}
+
+/* ── RESET ─────────────────────────────────────────────── */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+  font-family: 'Segoe UI', Arial, sans-serif;
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  line-height: 1.6;
+}
+img { display: block; max-width: 100%; }
+a   { text-decoration: none; color: inherit; }
+ul  { list-style: none; }
+.container { max-width: 1100px; margin: 0 auto; padding: 0 24px; }
+
+/* ── HEADER ────────────────────────────────────────────── */
+.gym-header {
+  background-color: rgba(15,15,15,0.97);
+  border-bottom: 2px solid var(--color-accent);
+  padding: 14px 0;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.gym-logo {
+  font-size: 1.45rem;
+  font-weight: 900;
+  letter-spacing: 2px;
+}
+.logo-accent { color: var(--color-accent); }
+
+.gym-nav { display: flex; gap: 28px; }
+.gym-nav a {
+  color: var(--color-muted);
+  font-size: 0.88rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  transition: color 0.2s;
+}
+.gym-nav a:hover { color: var(--color-accent); }
+
+.btn-join {
+  background-color: var(--color-accent);
+  color: #ffffff;
+  padding: 9px 24px;
+  border-radius: var(--radius);
+  font-size: 0.82rem;
+  font-weight: 800;
+  letter-spacing: 1px;
+  transition: opacity 0.2s;
+}
+.btn-join:hover { opacity: 0.85; }
+
+/* ── HERO ──────────────────────────────────────────────── */
+.hero {
+  background: linear-gradient(135deg, #0f0f0f 0%, #2a0f00 100%);
+  padding: 100px 0 80px;
+}
+
+.hero-label {
+  color: var(--color-accent);
+  font-size: 0.85rem;
+  font-weight: 800;
+  letter-spacing: 3px;
+  margin-bottom: 14px;
+}
+
+.hero-title {
+  font-size: 4rem;
+  font-weight: 900;
+  line-height: 1.05;
+  margin-bottom: 20px;
+}
+.accent-text { color: var(--color-accent); }
+
+.hero-sub {
+  color: var(--color-muted);
+  max-width: 500px;
+  font-size: 1.05rem;
+  margin-bottom: 32px;
+}
+
+.hero-btns { display: flex; gap: 14px; flex-wrap: wrap; margin-bottom: 48px; }
+
+.btn-primary {
+  display: inline-block;
+  background-color: var(--color-accent);
+  color: #ffffff;
+  padding: 14px 38px;
+  border-radius: var(--radius);
+  font-weight: 800;
+  letter-spacing: 0.5px;
+  transition: opacity 0.2s, transform 0.15s;
+}
+.btn-primary:hover { opacity: 0.88; transform: translateY(-2px); }
+
+.btn-outline {
+  display: inline-block;
+  border: 2px solid var(--color-accent);
+  color: var(--color-accent);
+  padding: 12px 36px;
+  border-radius: var(--radius);
+  font-weight: 700;
+  transition: background-color 0.2s;
+}
+.btn-outline:hover { background-color: rgba(255,69,0,0.12); }
+
+.hero-stats { display: flex; gap: 48px; flex-wrap: wrap; }
+.hero-stat  { display: flex; flex-direction: column; }
+.stat-num   { font-size: 2rem; font-weight: 900; color: var(--color-accent2); }
+.stat-label { font-size: 0.8rem; color: var(--color-muted); text-transform: uppercase; letter-spacing: 1px; }
+
+/* ── SECTION HEADINGS ──────────────────────────────────── */
+.section-label {
+  color: var(--color-accent);
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 3px;
+  margin-bottom: 6px;
+}
+
+.section-title {
+  font-size: 2.2rem;
+  font-weight: 900;
+  text-transform: uppercase;
+  margin-bottom: 40px;
+}
+
+/* ── PROGRAMS ──────────────────────────────────────────── */
+.programs-section { padding: 80px 0; }
+
+.programs-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+}
+
+.program-card {
+  background-color: var(--color-surface);
+  border-radius: var(--radius);
+  overflow: hidden;
+  border: 1px solid var(--color-border);
+  transition: transform 0.2s, border-color 0.2s;
+}
+.program-card:hover { transform: translateY(-5px); border-color: var(--color-accent); }
+
+.program-card img { width: 100%; height: 160px; object-fit: cover; }
+.program-body { padding: 18px; }
+.program-body h3 { font-size: 1rem; margin-bottom: 6px; }
+.program-body p  { font-size: 0.86rem; color: var(--color-muted); }
+
+/* ── TRAINERS ──────────────────────────────────────────── */
+.trainers-section { padding: 80px 0; background-color: var(--color-surface); }
+
+.trainers-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+}
+
+.trainer-card {
+  background-color: var(--color-surface2);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  padding: 28px 18px;
+  text-align: center;
+}
+
+.trainer-photo {
+  width: 110px;
+  height: 110px;
+  border-radius: 50%;          /* circular photo */
+  border: 3px solid var(--color-accent);
+  margin: 0 auto 16px;
+  object-fit: cover;
+}
+
+.trainer-card h3 { font-size: 1.1rem; margin-bottom: 2px; }
+.trainer-role { color: var(--color-accent); font-size: 0.82rem; font-weight: 700; margin-bottom: 8px; text-transform: uppercase; letter-spacing: 0.5px; }
+.trainer-bio  { color: var(--color-muted); font-size: 0.85rem; }
+
+/* ── SCHEDULE ──────────────────────────────────────────── */
+.schedule-section { padding: 80px 0; }
+
+.table-wrap { overflow-x: auto; }   /* allow table to scroll on small screens */
+
+.schedule-table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 520px;
+}
+
+.schedule-table th {
+  background-color: var(--color-accent);
+  color: #ffffff;
+  padding: 14px 16px;
+  text-align: left;
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+}
+
+.schedule-table td {
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--color-border);
+  font-size: 0.93rem;
+}
+
+/* Alternating row colors using :nth-child */
+.schedule-table tbody tr:nth-child(odd)  { background-color: var(--color-surface); }
+.schedule-table tbody tr:nth-child(even) { background-color: var(--color-surface2); }
+.schedule-table tbody tr:hover           { background-color: rgba(255,69,0,0.1); }
+
+.schedule-table td:first-child { font-weight: 700; color: var(--color-accent2); }
+
+/* ── PRICING ───────────────────────────────────────────── */
+.pricing-section { padding: 80px 0; background-color: var(--color-surface); }
+
+.pricing-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  align-items: center;
+}
+
+.plan-card {
+  background-color: var(--color-surface2);
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+  padding: 36px 28px;
+  position: relative;
+  text-align: center;
+}
+
+/* Featured plan is larger and highlighted */
+.plan-featured {
+  border-color: var(--color-accent);
+  background-color: #2a1408;
+  transform: scale(1.06);
+}
+
+.plan-badge {
+  position: absolute;
+  top: -14px;
+  left: 50%;
+  transform: translateX(-50%);
+  background-color: var(--color-accent);
+  color: #ffffff;
+  font-size: 0.72rem;
+  font-weight: 800;
+  padding: 5px 18px;
+  border-radius: 20px;
+  letter-spacing: 1px;
+  white-space: nowrap;
+}
+
+.plan-name  { font-size: 1.3rem; font-weight: 800; text-transform: uppercase; letter-spacing: 2px; margin-bottom: 10px; }
+.plan-price { font-size: 2.4rem; font-weight: 900; color: var(--color-accent2); margin-bottom: 22px; }
+.plan-period{ font-size: 0.9rem; color: var(--color-muted); font-weight: 400; }
+
+.plan-features { text-align: left; margin-bottom: 28px; }
+.plan-features li {
+  padding: 9px 0;
+  border-bottom: 1px solid var(--color-border);
+  font-size: 0.9rem;
+}
+.plan-no { color: #666666; }
+
+.btn-plan {
+  display: block;
+  border: 2px solid var(--color-accent);
+  color: var(--color-accent);
+  padding: 12px;
+  border-radius: var(--radius);
+  font-weight: 800;
+  transition: background-color 0.2s, color 0.2s;
+}
+.btn-plan:hover { background-color: var(--color-accent); color: #ffffff; }
+
+.btn-plan-featured { background-color: var(--color-accent); color: #ffffff; }
+.btn-plan-featured:hover { opacity: 0.88; }
+
+/* ── CALL TO ACTION ────────────────────────────────────── */
+.cta-section {
+  background: linear-gradient(120deg, var(--color-accent), #cc2900);
+  text-align: center;
+  padding: 80px 24px;
+}
+
+.cta-title { font-size: 2.4rem; font-weight: 900; text-transform: uppercase; margin-bottom: 10px; }
+.cta-sub   { font-size: 1.05rem; margin-bottom: 28px; color: #ffe0d4; }
+
+.cta-section .btn-primary { background-color: #ffffff; color: var(--color-accent); }
+
+/* ── FOOTER ────────────────────────────────────────────── */
+.gym-footer {
+  background-color: #080808;
+  padding: 36px 0;
+  color: var(--color-muted);
+  font-size: 0.88rem;
+  line-height: 2;
+}
+
+.footer-inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+.footer-logo { font-size: 1.2rem; font-weight: 900; letter-spacing: 2px; color: #ffffff; }
+
+/* ── RESPONSIVE — TABLET ───────────────────────────────── */
+@media (max-width: 900px) {
+  .programs-grid,
+  .trainers-grid { grid-template-columns: repeat(2, 1fr); }
+  .pricing-grid  { grid-template-columns: 1fr; max-width: 400px; margin: 0 auto; }
+  .plan-featured { transform: none; }     /* remove scale on small screens */
+}
+
+@media (max-width: 768px) {
+  .gym-nav     { display: none; }
+  .hero-title  { font-size: 2.8rem; }
+  .section-title { font-size: 1.7rem; }
+}
+
+/* ── RESPONSIVE — MOBILE ───────────────────────────────── */
+@media (max-width: 480px) {
+  .programs-grid,
+  .trainers-grid { grid-template-columns: 1fr; }
+  .hero-title    { font-size: 2.2rem; }
+  .hero-stats    { gap: 24px; }
+  .cta-title     { font-size: 1.6rem; }
+}

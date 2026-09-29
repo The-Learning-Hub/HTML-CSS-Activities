@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<!--
+  ╔══════════════════════════════════════════════════════╗
+  ║  ACTIVITY 05 — Gaming Website                        ║
+  ║  Student Name: ______________________________        ║
+  ║  Section:      ______________________________        ║
+  ║  Date:         ______________________________        ║
+  ╚══════════════════════════════════════════════════════╝
+  LEARNING GOALS:
+  - Apply a dark color theme with glowing accent colors
+  - Use CSS neon/glow effects with text-shadow and box-shadow
+  - Build a game card grid
+  - Practice using letter-spacing and text-transform
+  - Design a gaming-style navigation bar
+-->
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NexusPlay — Gaming Hub</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ── HEADER ────────────────────────────────────────── -->
+  <header class="game-header">
+    <div class="header-inner container">
+      <div class="logo">
+        <span class="logo-icon">🎮</span>
+        <span class="logo-text">NEXUS<span class="logo-accent">PLAY</span></span>
+      </div>
+      <nav class="game-nav">
+        <a href="#featured">Featured</a>
+        <a href="#genres">Genres</a>
+        <a href="#leaderboard">Leaderboard</a>
+        <a href="#about">About</a>
+      </nav>
+      <button class="btn-play-free">PLAY FREE</button>
+    </div>
+  </header>
+
+  <!-- ── HERO ──────────────────────────────────────────── -->
+  <section class="hero" id="featured">
+    <div class="hero-content container">
+      <p class="hero-label">⚡ NOW LIVE</p>
+      <h1 class="hero-title">ENTER THE <span class="glow-text">NEXUS</span></h1>
+      <p class="hero-sub">Play hundreds of free games with your friends online. No download needed.</p>
+      <div class="hero-btns">
+        <a href="#genres" class="btn-primary">Browse Games</a>
+        <a href="#leaderboard" class="btn-outline">View Rankings</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── FEATURED GAMES ─────────────────────────────────── -->
+  <section class="games-section" id="genres">
+    <div class="container">
+      <h2 class="section-title">🔥 TOP GAMES</h2>
+      <div class="game-grid">
+
+        <div class="game-card">
+          <img src="https://placehold.co/320x180/0d0d1a/00e5ff?text=Shadow+Strike" alt="Shadow Strike" />
+          <div class="game-card-body">
+            <span class="genre-tag">Action</span>
+            <h3>Shadow Strike</h3>
+            <p>Fast-paced tactical shooter — battle in futuristic arenas.</p>
+            <div class="game-meta">
+              <span class="rating">⭐ 4.8</span>
+              <span class="players">👥 12,503 online</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="game-card">
+          <img src="https://placehold.co/320x180/0d0d1a/ff00ff?text=Realm+Quest" alt="Realm Quest" />
+          <div class="game-card-body">
+            <span class="genre-tag genre-rpg">RPG</span>
+            <h3>Realm Quest</h3>
+            <p>Explore massive open worlds, craft items, and defeat bosses.</p>
+            <div class="game-meta">
+              <span class="rating">⭐ 4.6</span>
+              <span class="players">👥 9,210 online</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="game-card">
+          <img src="https://placehold.co/320x180/0d0d1a/39ff14?text=Turbo+Race" alt="Turbo Race" />
+          <div class="game-card-body">
+            <span class="genre-tag genre-racing">Racing</span>
+            <h3>Turbo Race 2077</h3>
+            <p>High-speed futuristic racing across neon-lit city tracks.</p>
+            <div class="game-meta">
+              <span class="rating">⭐ 4.5</span>
+              <span class="players">👥 7,841 online</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="game-card">
+          <img src="https://placehold.co/320x180/0d0d1a/ffd700?text=Block+Builder" alt="Block Builder" />
+          <div class="game-card-body">
+            <span class="genre-tag genre-strategy">Strategy</span>
+            <h3>Block Builder</h3>
+            <p>Build, design, and defend your own virtual world.</p>
+            <div class="game-meta">
+              <span class="rating">⭐ 4.7</span>
+              <span class="players">👥 21,000 online</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="game-card">
+          <img src="https://placehold.co/320x180/0d0d1a/ff6b6b?text=Arena+Fighter" alt="Arena Fighter" />
+          <div class="game-card-body">
+            <span class="genre-tag">Action</span>
+            <h3>Arena Fighter X</h3>
+            <p>1-vs-1 and team battles in dramatic tournament arenas.</p>
+            <div class="game-meta">
+              <span class="rating">⭐ 4.4</span>
+              <span class="players">👥 5,530 online</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="game-card">
+          <img src="https://placehold.co/320x180/0d0d1a/00e5ff?text=Space+Pilot" alt="Space Pilot" />
+          <div class="game-card-body">
+            <span class="genre-tag genre-rpg">Sci-Fi</span>
+            <h3>Space Pilot</h3>
+            <p>Pilot a spaceship through asteroid fields and alien fleets.</p>
+            <div class="game-meta">
+              <span class="rating">⭐ 4.3</span>
+              <span class="players">👥 3,200 online</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ── LEADERBOARD ────────────────────────────────────── -->
+  <section class="leaderboard-section" id="leaderboard">
+    <div class="container">
+      <h2 class="section-title">🏆 LEADERBOARD</h2>
+      <table class="leaderboard-table">
+        <thead>
+          <tr>
+            <th>Rank</th>
+            <th>Player</th>
+            <th>Games Won</th>
+            <th>Score</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="rank-gold">
+            <td>🥇 1</td>
+            <td>XxDragonSlayerxX</td>
+            <td>284</td>
+            <td>98,420</td>
+          </tr>
+          <tr class="rank-silver">
+            <td>🥈 2</td>
+            <td>NightOwl_Gaming</td>
+            <td>241</td>
+            <td>87,500</td>
+          </tr>
+          <tr class="rank-bronze">
+            <td>🥉 3</td>
+            <td>ProGamer_PH</td>
+            <td>213</td>
+            <td>75,310</td>
+          </tr>
+          <tr>
+            <td>4</td>
+            <td>PixelWarrior</td>
+            <td>198</td>
+            <td>68,900</td>
+          </tr>
+          <tr>
+            <td>5</td>
+            <td>StarBlastX</td>
+            <td>170</td>
+            <td>60,450</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ── FOOTER ─────────────────────────────────────────── -->
+  <footer class="game-footer">
+    <p class="footer-logo">🎮 NEXUS<span class="logo-accent">PLAY</span></p>
+    <p>&copy; 2026 NexusPlay. All rights reserved.</p>
+  </footer>
+
+</body>
+</html>
