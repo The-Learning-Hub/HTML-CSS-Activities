@@ -306,3 +306,14 @@ a {
     font-size: 1.4rem;
   }
 }
+@media (max-width: 480px) {
+  .main-nav {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px 16px;
+  }
+
+  .main-nav a {
+    font-size: 0.85rem;
+  }
+}
